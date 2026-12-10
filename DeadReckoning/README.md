@@ -12,7 +12,9 @@ The first set of tests made use a linear test track marked with felt pad stops a
 
 <img width="3916" height="1051" alt="IMG_1148" src="https://github.com/user-attachments/assets/1a5070db-af63-4eec-8714-aacef38f1bea" />
 
-Reset was used to start the test program, and a series of led indications was used to indicate when to press the user button to begin collecting data, etc. Then the test device was moved manually from one stop to the other for each test data set. This manual operation introduced quite a lot of variability into the test data that significantly affected accuracy, due mostly to the small size, low weight, and tapered sides of the test device..
+*Initial linear test trackconsisting of an right-angled piece of wood and felt stops at 3-foot separation.*
+
+Reset was used to start the test program, and a series of led indications was used to indicate when to press the user button to begin collecting data, etc. Then the test device was moved manually from one stop to the other for each test data set. This manual operation introduced quite a lot of variability into the test data that significantly affected accuracy, due mostly to the small size, low weight, and tapered sides of the test device.
 
 
 
