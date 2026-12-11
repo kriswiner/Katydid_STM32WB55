@@ -4,7 +4,7 @@ We mounted the Katydid on top of an off-the-shelf Hammond box ([1551QTBU](https:
 
 <img width="1698" height="1698" alt="IMG_1147" src="https://github.com/user-attachments/assets/a9e82d19-3229-43d1-af29-0926f491d61c" />
 
-*Katydid test device with Katydid mounted on top of a stock Hammond box using two non-magnetic screws. The battery connects under the pcb through  a hole drilled into the box via JST connector; the 150 mAH 1S LiPo battery is stored inside the box and charged by the STBC08 on-board charger.*
+*Katydid test device with Katydid mounted on top of a stock Hammond box using two non-magnetic screws. The battery connects under the pcb through  a hole drilled into the box via JST connector; the 150 mAh 1S LiPo battery is stored inside the box and charged by the STBC08 on-board charger.*
 
 Test programs are loaded using the Arduino IDE via the USB and then the device is tested untethered using battery power alone. Data is stored in the 16-MByte QSPI flash on the Katydid. Data is subsequently downloaded to the laptop via USB serial for further analysis using a helper flashReader utility.
 
@@ -16,7 +16,7 @@ The first set of tests made use a linear test track marked with felt pad stops a
 
 Reset was used to start the test program, and a series of led indications was used to indicate when to press the user button to begin collecting data, etc. Then the test device was moved manually from one stop to the other for each test data set. This manual operation introduced quite a lot of variability into the test data that significantly affected accuracy, due mostly to the small size, low weight, and tapered sides of the test device.
 
-The next type of testing is using a natural gait. For this purpose, we attached the test device onto our left shoe using a rubber band. This provides a reasonably secure mounting if one is careful. We made use of the cherry inlay in our living room as a track, with the length of each section measured to one-half inch using a tape measure.
+The next type of testing is using a natural gait. For this purpose, we attached the test device onto our left shoe using a rubber band. This provides a reasonably secure mounting if one is careful. We made use of the cherry inlay in our living room as a track, with the length of each section measured to one-quarter inch using a tape measure.
 
 <img width="2985" height="2440" alt="IMG_1149" src="https://github.com/user-attachments/assets/b61298b3-089c-452f-b2f3-557ce32d05a3" />
 
