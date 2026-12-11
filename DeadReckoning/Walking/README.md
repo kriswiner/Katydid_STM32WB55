@@ -1,51 +1,38 @@
-**Sensor acquisition and stationary detection**
+## Sensor acquisition and recording control
 
-The shoe-mounted Katydid logs factory-calibrated three-axis acceleration and angular velocity from the
-USFSMAX at approximately 863 Hz. Each fresh sample is timestamped at the host data-ready interrupt.
-The MAX32660 quaternion, gravity vector and gravity-free linear acceleration are also recorded at
-approximately 115 Hz for comparison. WalkCapture v.03b verifies the gyro calibration, obtains five
-seconds of quiet initial data, detects walking, and terminates after five continuous seconds of rest
-(60-second maximum capture). The raw data are streamed to QSPI through a page queue. These
-recording-control functions execute on the STM32WB55 MCU.
+The Katydid is attached to the side of the left shoe for the walking experiments. WalkCapture v.03b logs factory-calibrated three-axis acceleration and angular velocity from the USFSMAX at approximately 863 Hz. The data are timestamped at the host data-ready interrupt. The MAX32660 quaternion, gravity vector and linear acceleration are also recorded at approximately 115 Hz, providing a reference for evaluating the coprocessor's fusion algorithm. Data are transferred to QSPI flash using a buffered page-writing method as they are acquired.
 
-**Attitude estimation and gravity removal**
+The device starts automatically on reset, allowing ten seconds for the user to prepare before gyro calibration begins. After calibration and verification, the recorder requires five continuous seconds of stationary data before indicating that walking can begin. It then detects the onset of walking and automatically terminates the recording when the shoe has come to rest for five continuous seconds. A maximum recording duration of 60 seconds accommodates longer walks and provides a fallback if motion or rest is not detected. These recording-control functions execute on the STM32WB55 MCU. FlashReader v.03a exports the recorded samples and capture diagnostics for offline analysis on the laptop.
 
-The present trajectory estimator replays the logged accelerometer and gyro data offline. Initial stationary
-samples establish a residual gyro bias and the gravity vector in the starting sensor frame. The
-bias-corrected angular rates are integrated using the actual timestamps to propagate a quaternion; the
-USFSMAX gyro Z-axis sign is inverted to match the accelerometer coordinate convention, as in the
-original host fusion code. The resulting rotation transforms acceleration into the initial reference frame,
-from which the resting gravity vector is subtracted. This gives the linear acceleration to integrate. The
-current estimator uses these host-derived quantities; the USFSMAX fusion outputs are retained for
-comparison, and magnetic heading and prescribed stride length are not used.
+## Attitude estimation and gravity removal
 
-**Stride integration and zero-velocity correction**
+The trajectory estimator uses the factory-calibrated gyro and accelerometer samples recorded throughout the walk. The initial stationary data are used to estimate the residual gyro bias and the direction of gravity in the starting sensor frame. We integrate the bias-corrected angular rates using the actual sample timestamps to propagate a quaternion continuously through the walk. The USFSMAX gyro Z-axis sign is inverted to match the accelerometer coordinate convention, as in the original host fusion code. The estimated quaternion rotates the measured acceleration into the starting reference frame, from which we subtract the initial resting acceleration vector to obtain an estimate of linear acceleration.
 
-Brief low-motion intervals when the sensed foot is planted provide velocity constraints. 
-A simple zero-velocity correction is applied independently to each detected stride.
+We compared this method with the USFSMAX-supplied gravity, linear acceleration and quaternion outputs on the same recorded walking experiments. For the current shoe-mounted test conditions, gyro-derived attitude and gravity removal produced substantially more accurate displacement estimates. During walking, the coprocessor gravity direction differed from the gyro-derived direction by approximately 13.5–15.8 degrees RMS across five tests. This suggests that the dynamic acceleration of the foot may influence the coprocessor's gravity estimate. The coprocessor's fusion outputs continue to be recorded for comparison.
 
-1. Identify a stationary interval when the shoe is planted.
-2. Integrate the gyro to determine attitude throughout the stride.
-3. Remove gravity from the accelerometer measurements.
-4. Integrate acceleration to obtain velocity, starting from zero.
-5. At the next stationary interval, calculate the residual velocity error.
-6. Distribute that error linearly over the stride, then integrate the corrected velocity to obtain displacement.
-   
-Mathematically, for a stride of duration \(T\):
+## Stride detection and trajectory estimation
 
-<img width="318" height="53" alt="Capture" src="https://github.com/user-attachments/assets/1ebf560d-0fc0-4ff8-ab17-c2c6d4b251ed" />
+Individual stance intervals are detected offline from the gyro RMS angular rate, accelerometer variation and the proximity of the mean acceleration magnitude to 1 g in short, overlapping measurement windows. We select a low-motion point within each candidate stationary interval to delimit successive stride intervals. A separate, longer stationary dwell is used by the recorder to determine when the entire walk has ended.
 
-This is equivalent to removing a constant acceleration error over that stride. The principal advantage is that velocity errors accumulate over approximately one to two seconds, instead of the entire traversal.
+Linear acceleration is integrated to obtain velocity and displacement over each interval between detected stationary foot placements. The residual velocity at the next stance is used to correct the accumulated velocity and displacement errors over that interval. The corrected displacement vectors are summed to reconstruct the three-dimensional trajectory and projected onto the horizontal plane to estimate horizontal travel. The attitude quaternion is propagated continuously, and the velocity estimate is reset at successive confirmed stances. Recalibration of the residual gyro or accelerometer biases during individual stances is a potential future improvement.
 
-Candidate stance intervals are found from the gyro RMS, accelerometer variation and acceleration magnitude in short
-windows. For each interval between selected stance times, linear acceleration is integrated to velocity
-and position. The residual terminal velocity is distributed as a linear correction over the interval,
-equivalent to subtracting a constant acceleration error. If T is the stride interval, the corrected
-displacement is
+The principle and mathematics of the zero-velocity correction, including its distinction from sensor bias recalibration, are explained in detail in the [main DeadReckoning README](../README.md#zero-velocity-correction-and-sensor-bias-recalibration).
 
-pcorrected = praw - (T/2) vraw(T).
+The current estimator determines the trajectory without a prescribed stride length, a measured track distance or a Kalman filter. Relative changes in heading are obtained from gyro integration, and the initial USFSMAX quaternion can optionally supply a compass reference for expressing the trajectory in compass coordinates. The measured track dimensions are used to assess the resulting estimates.
 
-The corrected displacement vectors are summed into a trajectory and projected onto the horizontal
-plane. This method needs no measured reference distance, magnetometer or Kalman filter. The
-calculation is amenable to real-time execution on the MCU, while the current experiments use offline
-replay to refine stance detection.
+## Preliminary experimental results
+
+Four successive straight walks along a 208.5-inch path, twice forward and twice in reverse, gave the following estimated horizontal endpoint displacement magnitudes.
+
+| Trial | Direction | Estimated distance (inches) | Signed error |
+| --- | --- | ---: | ---: |
+| 1 | Forward | 204.93 | −1.71% |
+| 2 | Reverse | 207.42 | −0.52% |
+| 3 | Forward | 207.75 | −0.36% |
+| 4 | Reverse | 206.82 | −0.80% |
+
+The mean absolute distance error was 0.85%, with a standard deviation of 1.26 inches in the four estimated distances.
+
+A separate two-leg test consisted of a 208.5-inch straight walk followed by a 90-degree turn and a 90.5-inch straight walk. The estimated total horizontal path length was 292.2 inches for the measured 299-inch path (2.28% error), and the angle between the estimated travel directions was 93.2 degrees.
+
+These preliminary results characterize the present indoor shoe-mounted test configuration. Longer routes, additional turns and closed-loop experiments will help determine how longitudinal and lateral position errors accumulate over distance.
