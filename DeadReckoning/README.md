@@ -24,7 +24,7 @@ The next type of testing is using a natural gait. For this purpose, we attached 
 
 The advantage of shoe mounting is that it is straightforwad to measure both stride (*i.e.*, pedometry) and momentary no-motion stops where both the accel and gyro biases can be recalibrated thereby reducing gyro drift and improving accuracy.
 
-And this method allows for remarkable, repeatabe accuracy as this four sample data set shows:
+And this momentary-stop bias recalibration method allows for remarkable, repeatabe accuracy as this four sample data set shows:
 
 <img width="920" height="370" alt="StraightPathWalkTest" src="https://github.com/user-attachments/assets/db1a6061-b546-4c5d-830c-3fc74d8993d1" />
 
