@@ -16,6 +16,15 @@ The first set of tests made use a linear test track marked with felt pad stops a
 
 Reset was used to start the test program, and a series of led indications was used to indicate when to press the user button to begin collecting data, etc. Then the test device was moved manually from one stop to the other for each test data set. This manual operation introduced quite a lot of variability into the test data that significantly affected accuracy, due mostly to the small size, low weight, and tapered sides of the test device.
 
+The next type of testing is using a natural gait. For this purpose, we attached the test device onto our left shoe using a rubber band. This provides a reasonably secure mounting if one is careful. We made use of the cherry inlay in our living room as a track, with the length of each section measured to one-half inch using a tape measure.
+
+<img width="2985" height="2440" alt="IMG_1149" src="https://github.com/user-attachments/assets/b61298b3-089c-452f-b2f3-557ce32d05a3" />
+
+*Test device mounted on the side of a shoe, with cherry inlay that serves as a test track*
+
+The advantage of shoe mounting is that it is straightforwad to measure both stride (*i.e.*, pedometry) and momentary no-motion stops where both the accel and gyro biases can be recalibrated thereby reducing gyro drift and improving accuracy.
+
+
 
 
 
