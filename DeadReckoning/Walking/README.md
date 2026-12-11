@@ -21,8 +21,27 @@ comparison, and magnetic heading and prescribed stride length are not used.
 
 **Stride integration and zero-velocity correction**
 
-Brief low-motion intervals when the sensed foot is planted provide velocity constraints. Candidate stance
-intervals are found from the gyro RMS, accelerometer variation and acceleration magnitude in short
+Brief low-motion intervals when the sensed foot is planted provide velocity constraints. 
+A simple zero-velocity correction is applied independently to each detected stride.
+
+1. Identify a stationary interval when the shoe is planted.
+2. Integrate the gyro to determine attitude throughout the stride.
+3. Remove gravity from the accelerometer measurements.
+4. Integrate acceleration to obtain velocity, starting from zero.
+5. At the next stationary interval, calculate the residual velocity error.
+6. Distribute that error linearly over the stride, then integrate the corrected velocity to obtain displacement.
+   
+Mathematically, for a stride of duration \(T\):
+\[
+\mathbf v_{\mathrm{corrected}}(t)
+=
+\mathbf v_{\mathrm{raw}}(t)
+-
+\frac{t}{T}\mathbf v_{\mathrm{raw}}(T)
+\]
+This is equivalent to removing a constant acceleration error over that stride. The principal advantage is that velocity errors accumulate over approximately one to two seconds, instead of the entire traversal.
+
+Candidate stance intervals are found from the gyro RMS, accelerometer variation and acceleration magnitude in short
 windows. For each interval between selected stance times, linear acceleration is integrated to velocity
 and position. The residual terminal velocity is distributed as a linear correction over the interval,
 equivalent to subtracting a constant acceleration error. If T is the stride interval, the corrected
