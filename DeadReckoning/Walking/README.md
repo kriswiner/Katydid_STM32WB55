@@ -32,13 +32,9 @@ A simple zero-velocity correction is applied independently to each detected stri
 6. Distribute that error linearly over the stride, then integrate the corrected velocity to obtain displacement.
    
 Mathematically, for a stride of duration \(T\):
-\[
-\mathbf v_{\mathrm{corrected}}(t)
-=
-\mathbf v_{\mathrm{raw}}(t)
--
-\frac{t}{T}\mathbf v_{\mathrm{raw}}(T)
-\]
+
+<img width="318" height="53" alt="Capture" src="https://github.com/user-attachments/assets/1ebf560d-0fc0-4ff8-ab17-c2c6d4b251ed" />
+
 This is equivalent to removing a constant acceleration error over that stride. The principal advantage is that velocity errors accumulate over approximately one to two seconds, instead of the entire traversal.
 
 Candidate stance intervals are found from the gyro RMS, accelerometer variation and acceleration magnitude in short
