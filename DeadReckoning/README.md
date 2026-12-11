@@ -4,7 +4,7 @@ We mounted the Katydid on top of an off-the-shelf Hammond box ([1551QTBU](https:
 
 <img width="1698" height="1698" alt="IMG_1147" src="https://github.com/user-attachments/assets/a9e82d19-3229-43d1-af29-0926f491d61c" />
 
-*Katydid test device with Katydid mounted on top of a stock Hammond box using two non-magnetic screws. The battery connects under the pcb through  a hole drilled into the box via JST connector; the 150 mAH 1S LiPo battery is stored inside the box.*
+*Katydid test device with Katydid mounted on top of a stock Hammond box using two non-magnetic screws. The battery connects under the pcb through  a hole drilled into the box via JST connector; the 150 mAH 1S LiPo battery is stored inside the box and charged by the STBC08 on-board charger.*
 
 Test programs are loaded using the Arduino IDE via the USB and then the device is tested untether using battery power alone. Data is stored in the 16-MByte QSPI flash on the Katydid. Data is subsequently downloaded to the laptop via USB serial for further analysis.
 
