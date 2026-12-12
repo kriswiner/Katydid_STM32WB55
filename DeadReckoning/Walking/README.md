@@ -48,5 +48,7 @@ Four forward walks followed a 30.37 m loop marked by a cherry-wood floor inlay. 
 
 All four earlier walks on a 208.5-inch straight path also came up short, by 0.85% on average. If the same fractional shortfall carried over to the loop, it would account for about 26 cm of the 47 cm mean deficit. Corner cutting could contribute to the remaining difference. The estimator sums straight-line distances between successive planted positions of the instrumented shoe, so a pair of stances that straddles a turn can yield a shorter distance than following the inlay through the vertex. The trials offer a way to estimate the scale of these effects, but do not establish how much each contributed.
 
+The systemic ~1% shortfall in the distance estimation is interesting and currently under investigation.
+
 
 
