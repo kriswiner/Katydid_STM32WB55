@@ -35,16 +35,17 @@ The mean absolute distance error was 0.85%, with a standard deviation of 1.26 in
 
 A separate two-leg test consisted of a 208.5-inch straight walk followed by a 90-degree turn and a 90.5-inch straight walk. The estimated total horizontal path length was 292.2 inches for the measured 299-inch path (2.28% error), and the angle between the estimated travel directions was 93.2 degrees.
 
+These preliminary results characterize the present indoor shoe-mounted test configuration. Longer routes, additional turns and closed-loop experiments will help determine how longitudinal and lateral position errors accumulate over distance.
+
 **Complete loop walk results**
 
 Four complete ~30 meter loop circuits following the irregularly-placed wood inlay at the boundary of an oak wood floor produced the followiong results:
 
 <img width="827" height="844" alt="LoopResults" src="https://github.com/user-attachments/assets/ecbb9387-0c63-4427-a0ac-a1e1bd4aa1c3" />
 
-Four forward walks followed a 30.37 m loop marked by a cherry-wood floor inlay. The foot-mounted Katydid and USFSMAX recorded the inertial data for offline reconstruction using stance-to-stance zero-velocity corrections. The mean estimated horizontal path length was 29.90 m, with a run-to-run sample standard deviation of 0.26 m (0.87%). The mean estimate was 1.54% short of the measured inlay length, and the mean horizontal end offset was 27 cm (0.90% of the loop length). One recording reached its time limit as the last step was placed and is included provisionally. Using only the three runs with confirmed stationary finishes gives a 1.74% mean shortfall, a 0.28 m standard deviation, and a 30 cm mean horizontal end offset.
+Four forward walks followed a 30.37 m loop marked by a cherry-wood floor inlay. Offline reconstruction using stance-to-stance zero-velocity corrections gave a mean horizontal path length of 29.90 m, with a sample standard deviation of 0.26 m (0.87%). The mean estimate was 1.54% short of the measured inlay length, and the mean horizontal end offset was 27 cm (0.90% of the loop length). One recording reached its time limit as the last step was placed and is included provisionally. Using only the three runs with confirmed stationary finishes gives a 1.74% mean shortfall, a 0.28 m standard deviation, and a 30 cm mean horizontal end offset.
 
-A plausible contributor to the consistent shortfall is how path length is calculated. The estimator sums straight-line distances between successive planted positions of the instrumented shoe. When those positions fall on opposite sides of a corner, the connecting line cuts across the turn and is shorter than the corresponding section of inlay. Small differences at several corners can accumulate over the loop while the estimated endpoint remains close to the start.
+All four earlier walks on a 208.5-inch straight path also came up short, by 0.85% on average. If the same fractional shortfall carried over to the loop, it would account for about 26 cm of the 47 cm mean deficit. Corner cutting could contribute to the remaining difference. The estimator sums straight-line distances between successive planted positions of the instrumented shoe, so a pair of stances that straddles a turn can yield a shorter distance than following the inlay through the vertex. The trials offer a way to estimate the scale of these effects, but do not establish how much each contributed.
 
 
 
-These preliminary results characterize the present indoor shoe-mounted test configuration. Longer routes, additional turns and closed-loop experiments will help determine how longitudinal and lateral position errors accumulate over distance.
