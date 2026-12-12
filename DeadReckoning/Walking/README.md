@@ -43,6 +43,7 @@ Four complete ~30 meter loop circuits following the irregularly-placed wood inla
 
 <img width="827" height="844" alt="LoopResults" src="https://github.com/user-attachments/assets/ecbb9387-0c63-4427-a0ac-a1e1bd4aa1c3" />
 
+
 Four forward walks followed a 30.37 m loop marked by a cherry-wood floor inlay. Offline reconstruction using stance-to-stance zero-velocity corrections gave a mean horizontal path length of 29.90 m, with a sample standard deviation of 0.26 m (0.87%). The mean estimate was 1.54% short of the measured inlay length, and the mean horizontal end offset was 27 cm (0.90% of the loop length). One recording reached its time limit as the last step was placed and is included provisionally. Using only the three runs with confirmed stationary finishes gives a 1.74% mean shortfall, a 0.28 m standard deviation, and a 30 cm mean horizontal end offset.
 
 All four earlier walks on a 208.5-inch straight path also came up short, by 0.85% on average. If the same fractional shortfall carried over to the loop, it would account for about 26 cm of the 47 cm mean deficit. Corner cutting could contribute to the remaining difference. The estimator sums straight-line distances between successive planted positions of the instrumented shoe, so a pair of stances that straddles a turn can yield a shorter distance than following the inlay through the vertex. The trials offer a way to estimate the scale of these effects, but do not establish how much each contributed.
