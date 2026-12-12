@@ -24,7 +24,7 @@ The next type of testing is using a natural gait. For this purpose, we attached 
 
 ## Zero-velocity correction and sensor bias recalibration
 
-The advantage of shoe mounting is that individual strides can be identified from the IMU measurements and the shoe comes to rest briefly during ordinary walking. These momentary stops provide a very useful constraint for inertial navigation. When the shoe is planted on the floor and stationary, its velocity in the navigation frame is known to be zero. We can use this fact to correct errors accumulated during the preceding stride, a method often called a zero-velocity update (ZUPT).
+The advantage of shoe mounting is that individual strides can be identified from the IMU measurements and the shoe comes to rest briefly during ordinary walking. These momentary stops provide a very useful constraint for inertial navigation. When the shoe is planted on the floor and stationary, its velocity in the navigation frame is known to be zero. We can use this fact to correct errors accumulated during the preceding stride, a method often called a zero-velocity update (ZUPT)*.
 
 In the present implementation, we estimate the residual gyro bias and the direction of gravity from stationary data collected before the walk. During the walk, we integrate the bias-corrected gyro measurements to keep track of the orientation of the test device, using this orientation to remove the effect of gravity from the accelerometer measurements. Integrating the resulting linear acceleration once gives velocity and integrating it a second time gives displacement. We perform the velocity and displacement integration over the intervals between successive detected stationary foot placements, while propagating attitude continuously throughout the walk.
 
@@ -70,6 +70,11 @@ The zero-velocity correction method has allowed for remarkable repeatability in 
 <img width="920" height="370" alt="StraightPathWalkTest" src="https://github.com/user-attachments/assets/db1a6061-b546-4c5d-830c-3fc74d8993d1" />
 
 *Inferred distance walked over a 208.5-inch linear path in four trials, two forward and two reverse traversals. The mean absolute distance error was 0.85%.*
+
+*References worth reading
+- [Foxlin (2005)](https://pubmed.ncbi.nlm.nih.gov/16315476/), Pedestrian Tracking with Shoe-Mounted Inertial Sensors. The classic reference. When the shoe is planted, the filter uses the fact that its velocity should be zero as a measurement. The filter can use that information to correct related navigation errors, but a stationary foot gives it no absolute heading reference. Foxlin reported about 2 m of endpoint error after a 741 m outdoor loop, or about 0.3%, without external aiding.
+- [Nilsson et al. (2012)](https://ieeexplore.ieee.org/document/6236875/), Foot-mounted INS for everybody—an open-source embedded implementation. The most directly relevant reference for Katydid. On a 50 m straight walk, they reported endpoint deviations of about ±0.15 m along track and ±0.5 m across track, using the mean endpoint to align the trials. On an approximately 80 m figure-eight, they reported closure on the order of 0.15 m, or 0.2%. The straight-walk results are especially useful because they show how much larger sideways error can be than distance error.
+- [Skog et al. (2010)](https://ieeexplore.ieee.org/document/5523938), Zero-Velocity Detection—An Algorithm Evaluation. This is the reference I’d use when we revisit how to decide that the foot is stationary. In a [companion walking experiment](https://ieeexplore.ieee.org/document/5646936), the best detectors achieved 0.14% RMS 3-D closure error on an approximately 84 m loop at 5 km/h. That’s about 12 cm, under controlled conditions with selected detector thresholds.
 
 
 
