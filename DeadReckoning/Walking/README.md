@@ -49,17 +49,3 @@ Four forward walks followed a 30.37 m loop marked by a cherry-wood floor inlay. 
 All four earlier walks on a 208.5-inch straight path also came up short, by 0.85% on average. If the same fractional shortfall carried over to the loop, it would account for about 26 cm of the 47 cm mean deficit. Corner cutting could contribute to the remaining difference. The estimator sums straight-line distances between successive planted positions of the instrumented shoe, so a pair of stances that straddles a turn can yield a shorter distance than following the inlay through the vertex. The trials offer a way to estimate the scale of these effects, but do not establish how much each contributed.
 
 The systemic ~1% shortfall in the distance estimation was reduced to ~ -0.35% when better care was taken to line up the test device consistently on the floowr inlay. This error (0.0035 x 208.5 inches ~ 0.73 inches) is about the same as the width of the inlay used as a fiducial, so is at the limit of accuracy.
-
-### Effect of zero-velocity correction
-
-On three walks along a measured **208.5-inch (5.296 m)** straight path, the on-device estimator achieved a **0.70% mean absolute error in horizontal endpoint distance**. We reconstructed two comparison cases from the same logs using the recorded displacement vectors and signed terminal velocity residuals. Both comparisons used the same stance times and attitude estimates as the on-device calculation.
-
-| Velocity treatment | Mean absolute endpoint error | Range across three walks |
-| --- | ---: | ---: |
-| Continuous double integration | 95% | 39–185% |
-| Zero-velocity reset at each stance | 9.1% | 6.4–11.5% |
-| Stance reset plus linear correction over the preceding stride | **0.70%** | **0.35–1.13%** |
-
-Resetting velocity at each stance prevents the residual velocity from carrying into the next stride. The linear correction uses that residual to adjust the displacement accumulated during the preceding stride. In these three walks, adding the correction reduced mean endpoint-distance error by **about 13×**, from roughly **10% to 1%**.
-
-For **summed horizontal path length**, mean absolute error fell from **14.0% to 0.56%**. One walk with large estimated sideways drift accounted for much of the reset-only error.
