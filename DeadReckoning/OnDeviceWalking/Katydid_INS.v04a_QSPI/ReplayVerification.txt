@@ -1,0 +1,18 @@
+Archived replay verification
+
+Two straight traversals and three loop traversals were checked on the
+original sample times and recorded start/stop decisions. The float
+stance statistics model selected the same anchor timestamps as the
+reference. The double-precision checkpoint equations reproduced the
+reference per-interval integration to numerical roundoff. This was a
+math/model replay, not execution of the compiled Cortex-M4 image.
+
+Capture / slot                  Intervals    Path length (m)
+14 Dec, USFSMAX 2 / 0                8            5.281632
+14 Dec, USFSMAX 1 / 2               10            5.306959
+12 Dec, forward loop / 0           44           29.563447
+12 Dec, forward loop / 2 timeout   56           30.085056
+12 Dec, forward loop / 3           52           30.128709
+
+Path length sums individual horizontal strides. Net endpoint distance
+for the straight walks is a separate quantity.
